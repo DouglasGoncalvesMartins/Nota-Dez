@@ -1,7 +1,3 @@
-// =========================================================
-// BANCO DE DADOS LOCAL (localStorage) - NOTADEZ
-// =========================================================
-
 const DB_KEYS = {
   USERS: 'notadez_usuarios',
   SESSION: 'notadez_sessao_atual',
@@ -84,10 +80,6 @@ function getMonitorias() {
   return JSON.parse(localStorage.getItem(DB_KEYS.SESSIONS_LIST)) || [];
 }
 
-// =========================================================
-// FUNÇÕES DA PÁGINA INICIAL (index.html)
-// =========================================================
-
 function abrirCadastro(perfil = 'aluno', materia = '') {
   const loginModalEl = document.getElementById('modalLogin');
   if (loginModalEl && typeof bootstrap !== 'undefined') {
@@ -136,22 +128,16 @@ function atualizarNavbarIndex() {
   if (usuario) {
     const primeiroNome = usuario.nome ? usuario.nome.split(' ')[0] : 'Usuário';
     navAuth.innerHTML = `
-      <a href="painel.html" class="btn btn-warning btn-sm fw-bold me-2">
-        <i class="bi bi-speedometer2 me-1"></i>Meu Painel (${primeiroNome})
-      </a>
-      <button type="button" class="btn btn-outline-light btn-sm" onclick="fazerLogout()">Sair</button>
+      <a href="./painel.html">Meu Painel (${primeiroNome})</a>
+      <button type="button" onclick="fazerLogout()">Sair</button>
     `;
   }
 }
 
 function fazerLogout() {
   localStorage.removeItem(DB_KEYS.SESSION);
-  window.location.href = 'index.html';
+  window.location.href = './index.html';
 }
-
-// =========================================================
-// AUTENTICAÇÃO (CADASTRO, LOGIN E LOGOUT)
-// =========================================================
 
 document.addEventListener('DOMContentLoaded', () => {
   inicializarBancoDeDados();
@@ -188,7 +174,7 @@ document.addEventListener('DOMContentLoaded', () => {
       localStorage.setItem(DB_KEYS.USERS, JSON.stringify(usuarios));
       localStorage.setItem(DB_KEYS.SESSION, JSON.stringify(novoUsuario));
 
-      window.location.href = 'painel.html';
+      window.location.href = './painel.html';
     });
   }
 
@@ -211,7 +197,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       localStorage.setItem(DB_KEYS.SESSION, JSON.stringify(usuarioEncontrado));
-      window.location.href = 'painel.html';
+      window.location.href = './painel.html';
     });
   }
 
@@ -220,14 +206,10 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
-// =========================================================
-// FUNÇÕES DO PAINEL (painel.html)
-// =========================================================
-
 function carregarPainel() {
   const usuario = getSessaoAtual();
   if (!usuario) {
-    window.location.href = 'index.html';
+    window.location.href = './index.html';
     return;
   }
 
