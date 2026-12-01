@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel do Estudante - NotaDez</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light">
+
+  <!-- Navbar do Painel -->
+  <nav class="navbar navbar-dark bg-dark shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">
+        <i class="bi bi-mortarboard-fill text-warning me-2"></i>Nota<span class="text-warning">Dez</span> <small class="fs-6 text-white-50">| Painel</small>
+      </a>
+      <div class="d-flex align-items-center gap-3">
+        <span class="text-white small d-none d-sm-inline" id="painelUserBadge"></span>
+        <a href="index.html" class="btn btn-outline-light btn-sm">Início</a>
+        <button type="button" class="btn btn-danger btn-sm" onclick="fazerLogout()"><i class="bi bi-box-arrow-right me-1"></i>Sair</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-5">
+    <!-- Boas-vindas -->
+    <div class="card border-0 shadow-sm mb-4 bg-primary text-white">
+      <div class="card-body p-4 d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <div>
+          <h3 class="fw-bold mb-1" id="boasVindasTitulo">Olá, Estudante!</h3>
+          <p class="mb-0 opacity-75" id="boasVindasSubtitulo">Gerencie suas monitorias e acompanhe seus estudos.</p>
+        </div>
+        <button type="button" class="btn btn-warning fw-bold" data-bs-toggle="modal" data-bs-target="#modalAgendar">
+          <i class="bi bi-calendar-plus me-2"></i>Nova Monitoria
+        </button>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <!-- Lista de Tutores Disponíveis -->
+      <div class="col-lg-5">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-header bg-white fw-bold py-3">
+            <i class="bi bi-people-fill text-primary me-2"></i>Tutores Disponíveis
+          </div>
+          <div class="card-body" id="listaTutoresContainer">
+            <!-- Preenchido via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Minhas Monitorias Agendadas -->
+      <div class="col-lg-7">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-header bg-white fw-bold py-3 d-flex justify-content-between align-items-center">
+            <span><i class="bi bi-journal-check text-success me-2"></i>Minhas Monitorias Agendadas</span>
+            <span class="badge bg-primary rounded-pill" id="contadorMonitorias">0</span>
+          </div>
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead class="table-light">
+                  <tr>
+                    <th>Matéria</th>
+                    <th>Tutor</th>
+                    <th>Data / Hora</th>
+                    <th>Status</th>
+                    <th>Ação</th>
+                  </tr>
+                </thead>
+                <tbody id="tabelaMonitorias">
+                  <!-- Preenchido via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: AGENDAR MONITORIA -->
+  <div class="modal fade" id="modalAgendar" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title fw-bold">Agendar Nova Monitoria</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <form id="formAgendar">
+          <div class="modal-body">
+            <div class="mb-3">
+              <label for="agMateria" class="form-label fw-semibold">Matéria</label>
+              <select class="form-select" id="agMateria" required>
+                <option value="Matemática">Matemática</option>
+                <option value="Português">Português</option>
+                <option value="Ciências">Ciências</option>
+                <option value="História">História</option>
+                <option value="Geografia">Geografia</option>
+                <option value="Inglês">Inglês</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="agTutor" class="form-label fw-semibold">Escolha o Tutor</label>
+              <select class="form-select" id="agTutor" required>
+                <!-- Preenchido via JS -->
+              </select>
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-6">
+                <label for="agData" class="form-label fw-semibold">Data</label>
+                <input type="date" class="form-control" id="agData" required>
+              </div>
+              <div class="col-6">
+                <label for="agHora" class="form-label fw-semibold">Horário</label>
+                <input type="time" class="form-control" id="agHora" value="15:00" required>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label for="agAssunto" class="form-label fw-semibold">Qual sua dúvida principal?</label>
+              <textarea class="form-control" id="agAssunto" rows="2" placeholder="Ex: Equação do 1º grau e frações..." required></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn btn-success fw-bold">Confirmar Agendamento</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
